@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title><%= title %></title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+<div class="flex">
+  <%- include('../layouts/sidebar') %>
+  <div class="flex-1">
+    <%- include('../layouts/header') %>
+    <main class="p-6">
+      <div class="bg-white rounded shadow p-6">
+        <h2 class="text-lg font-bold mb-4">Daftar User</h2>
+
+        <form action="/users" method="POST" class="mb-6 flex gap-2 flex-wrap">
+          <input name="username" placeholder="Username" required class="border p-2 rounded" />
+          <input name="password" placeholder="Password" required class="border p-2 rounded" />
+          <select name="role_id" class="border p-2 rounded">
+            <% roles.forEach(function(role) { %>
+              <option value="<%= role.id %>"><%= role.name %></option>
+            <% }); %>
+          </select>
+          <button class="bg-blue-600 text-white px-4 py-2 rounded">Tambah User</button>
+        </form>
+
+        <table class="w-full border">
+          <thead class="bg-gray-100">
+            <tr>
+              <th class="p-2 border">ID</th>
+              <th class="p-2 border">Username</th>
+              <th class="p-2 border">Role</th>
+              <th class="p-2 border">Aksi</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% users.forEach(function(user) { %>
+              <tr>
+                <td class="p-2 border text-center"><%= user.id %></td>
+                <td class="p-2 border"><%= user.username %></td>
+                <td class="p-2 border"><%= user.role_name || '-' %></td>
+                <td class="p-2 border text-center">
+                  <form action="/users/<%= user.id %>/delete" method="POST" style="display:inline">
+                    <button class="bg-red-500 text-white px-3 py-1 rounded text-sm">Hapus</button>
+                  </form>
+                </td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </div>
+    </main>
+  </div>
+</div>
+</body>
+</html>
